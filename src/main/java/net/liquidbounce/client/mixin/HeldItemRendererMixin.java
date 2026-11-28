@@ -2,7 +2,7 @@ package net.liquidbounce.client.mixin;
 
 import net.liquidbounce.client.config.LiquidConfig;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
@@ -17,7 +17,7 @@ public class HeldItemRendererMixin {
     @Inject(method = "renderFirstPersonItem", at = @At("HEAD"), cancellable = true)
     private void onRenderFirstPerson(AbstractClientPlayerEntity player, float tickDelta, float pitch,
                                      Hand hand, float swingProgress, ItemStack item, float equipProgress,
-                                     MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
+                                     MatrixStack matrices, OrderedRenderCommandQueue queue, int light, CallbackInfo ci) {
         LiquidConfig cfg = LiquidConfig.get();
         if (!cfg.handEnabled) {
             ci.cancel();
