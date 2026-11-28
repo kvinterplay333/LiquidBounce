@@ -3,6 +3,7 @@ package net.liquidbounce.client.gui;
 import net.liquidbounce.client.LiquidBounceClient;
 import net.liquidbounce.client.config.LiquidConfig;
 import net.liquidbounce.client.render.DynamicTextureManager;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -236,27 +237,27 @@ public class LiquidMainScreen extends Screen {
         } else if (currentTab == Tab.COMBAT) {
             Text warning = Text.literal("Придурок куда лезешь это визуал а не чит").formatted(Formatting.BOLD);
             var matrices = context.getMatrices();
-            matrices.push();
+            matrices.pushMatrix();
             float scale = 1.6f;
-            matrices.scale(scale, scale, 1.0f);
+            matrices.scale(scale, scale);
             int w = this.textRenderer.getWidth(warning);
             int cx = (int) ((this.width / 2.0f / scale) - (w / 2.0f));
             int cy = (int) (this.height / 2.0f / scale);
             context.drawTextWithShadow(this.textRenderer, warning, cx, cy, 0xFFFF2222);
-            matrices.pop();
+            matrices.popMatrix();
         }
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (currentTab == Tab.TEXTURES) paintPixel(mouseX, mouseY);
-        return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (currentTab == Tab.TEXTURES) paintPixel(click.x(), click.y());
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
-        if (currentTab == Tab.TEXTURES) paintPixel(mouseX, mouseY);
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        if (currentTab == Tab.TEXTURES) paintPixel(click.x(), click.y());
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     private void paintPixel(double mouseX, double mouseY) {
