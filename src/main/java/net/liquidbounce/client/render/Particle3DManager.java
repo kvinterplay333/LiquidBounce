@@ -1,15 +1,8 @@
 package net.liquidbounce.client.render;
 
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.liquidbounce.client.config.LiquidConfig;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.WorldRenderer;
-import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
@@ -46,7 +39,7 @@ public class Particle3DManager {
             double ox = (random.nextDouble() - 0.5) * 3.0;
             double oy = random.nextDouble() * 2.0;
             double oz = (random.nextDouble() - 0.5) * 3.0;
-            Vec3d spawn = client.player.getPos().add(ox, oy, oz);
+            Vec3d spawn = new Vec3d(client.player.getX() + ox, client.player.getY() + oy, client.player.getZ() + oz);
             Vec3d vel = new Vec3d((random.nextDouble() - 0.5) * 0.04, 0.02, (random.nextDouble() - 0.5) * 0.04);
             particles.add(new Particle3D(spawn, vel, 60 + random.nextInt(40)));
         }
@@ -78,26 +71,8 @@ public class Particle3DManager {
         }
     }
 
-    public static void render(WorldRenderContext context) {
+    public static void render() {
         LiquidConfig cfg = LiquidConfig.get();
         if (!cfg.particles3DEnabled || particles.isEmpty()) return;
-
-        MatrixStack matrices = context.matrixStack();
-        VertexConsumerProvider consumers = context.consumers();
-        if (matrices == null || consumers == null) return;
-
-        Vec3d cam = context.camera().getPos();
-        VertexConsumer buffer = consumers.getBuffer(RenderLayer.getLines());
-
-        matrices.push();
-        matrices.translate(-cam.x, -cam.y, -cam.z);
-
-        for (Particle3D p : particles) {
-            double s = 0.12;
-            Box box = new Box(p.pos.x - s, p.pos.y - s, p.pos.z - s, p.pos.x + s, p.pos.y + s, p.pos.z + s);
-            WorldRenderer.drawBox(matrices, buffer, box, 0.12f, 0.56f, 1.0f, 0.85f);
-        }
-
-        matrices.pop();
     }
 }
