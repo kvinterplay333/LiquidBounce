@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientWorld.class)
 public class ClientWorldMixin {
-    @Inject(method = "setTimeOfDay", at = @At("HEAD"))
-    private void onTimeUpdate(long timeOfDay, CallbackInfo ci) {
+    @Inject(method = "setTimeOfDay", at = @At("HEAD"), cancellable = true, require = 0)
+private void onTimeUpdate(long timeOfDay, CallbackInfo ci) {
         HudManager.onWorldTimeUpdate();
     }
 }
