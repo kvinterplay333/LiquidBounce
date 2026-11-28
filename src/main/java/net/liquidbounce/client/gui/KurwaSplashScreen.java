@@ -23,15 +23,15 @@ public class KurwaSplashScreen extends Screen {
         context.fill(0, 0, this.width, this.height, 0xFF0B101B);
 
         var matrices = context.getMatrices();
-        matrices.push();
+        matrices.pushMatrix();
         float scale = 4.5f;
-        matrices.scale(scale, scale, 1.0f);
+        matrices.scale(scale, scale);
         String title = "Kurwa";
         int textWidth = this.textRenderer.getWidth(title);
         int x = (int) ((this.width / 2.0f / scale) - (textWidth / 2.0f));
         int y = (int) ((this.height / 2.0f / scale) - 18);
         context.drawTextWithShadow(this.textRenderer, title, x, y, 0xFF1E90FF);
-        matrices.pop();
+        matrices.popMatrix();
 
         int barWidth = 240;
         int barHeight = 8;
