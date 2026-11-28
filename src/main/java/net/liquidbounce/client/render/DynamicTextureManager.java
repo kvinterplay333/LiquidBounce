@@ -23,7 +23,7 @@ public class DynamicTextureManager {
         try (InputStream in = new FileInputStream(file)) {
             NativeImage image = NativeImage.read(in);
             Identifier target = Identifier.of("minecraft", "textures/item/diamond_sword.png");
-            MinecraftClient.getInstance().getTextureManager().registerTexture(target, new NativeImageBackedTexture(image));
+            MinecraftClient.getInstance().getTextureManager().registerTexture(target, new NativeImageBackedTexture(target::toString, image));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -44,7 +44,7 @@ public class DynamicTextureManager {
             }
         }
         Identifier target = Identifier.of("minecraft", "textures/item/diamond_sword.png");
-        MinecraftClient.getInstance().getTextureManager().registerTexture(target, new NativeImageBackedTexture(image));
+        MinecraftClient.getInstance().getTextureManager().registerTexture(target, new NativeImageBackedTexture(target::toString, image));
     }
 
     public static void loadCustomPlayerSkin(String filePath) {
@@ -53,7 +53,7 @@ public class DynamicTextureManager {
         try (InputStream in = new FileInputStream(file)) {
             NativeImage image = NativeImage.read(in);
             customSkinId = Identifier.of(LiquidBounceClient.MOD_ID, "custom_player_skin");
-            MinecraftClient.getInstance().getTextureManager().registerTexture(customSkinId, new NativeImageBackedTexture(image));
+            MinecraftClient.getInstance().getTextureManager().registerTexture(customSkinId, new NativeImageBackedTexture(customSkinId::toString, image));
         } catch (Exception e) {
             e.printStackTrace();
         }
